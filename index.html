@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>會考國文心智圖：111–115 年歷屆試題</title>
-<meta name="claude:search" content="國中教育會考國文科歷屆試題（111–115年含111補考）的心智圖索引與線上練習，依五大領域分類，題組自動附閱讀資料，可即時對答案、整理錯題本與學習紀錄。">
+<meta name="claude:search" content="國中教育會考國文科歷屆試題（111–115年含111補考）的心智圖索引與線上練習，依五大領域分類，題組自動附閱讀資料，作答後顯示逐題解析，可即時對答案、整理錯題本與學習紀錄。">
 <style>
 /* VOICE 清楚、安靜的複習工具 / IDEA 會考題本＋分類索引卡 / PICTURE 樹狀心智圖本身 / COLOUR 紙白底、墨色字、五個領域色 / LAYOUT 上方工具列，下方心智圖，右側作答抽屜 */
 :root{color-scheme:light dark;--bg:light-dark(#f7f5f0,#15181b);--card:light-dark(#fff,#1f2428);--ink:light-dark(#1f2a33,#e8ecef);--mute:light-dark(#66717b,#9aa5ae);--line:light-dark(#cfc8ba,#3a4148);--ok:#2f7d6d;--bad:#d9483b;--warm:#d9822b;--hi:light-dark(#fff3c4,#4a4220)}
@@ -120,6 +120,8 @@ li:not(.open)>ul{display:none}
 .opt:disabled{cursor:default}
 .fb{font-size:16px;font-weight:600;min-height:26px}
 .fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.try{color:var(--warm)}
+.exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--ok);font-size:15px;line-height:1.75}
+.exp b{display:block;font-size:13px;color:var(--ok);margin-bottom:4px}
 .vlink{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:10px;background:var(--bad);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 #rst{position:fixed;inset:0;background:rgba(15,20,26,.55);display:none;z-index:60;align-items:center;justify-content:center;padding:16px}
 #rst.on{display:flex}
@@ -291,7 +293,8 @@ function show(){
     else if(r.done){fc+=" bad";fb=`✘ 正確答案是 (${q.ans})`}
     else{fc+=" try";fb="還不對，再想一次（還有一次機會）"}
     const vid=(r.done&&q.video)?`<a class="vlink" href="${esc(q.video)}" target="_blank" rel="noopener">▶ 看解題影片</a>`:"";
-    $("qans").innerHTML=`<div class="opts">${opts}</div><div class="${fc}">${fb}</div>${vid}`;
+    const ex=(r.done&&q.exp)?`<div class="exp"><b>📝 解析　答案 (${esc(q.ans)})</b>${esc(q.exp)}</div>`:"";
+    $("qans").innerHTML=`<div class="opts">${opts}</div><div class="${fc}">${fb}</div>${ex}${vid}`;
   }
   if(cur==="wb"&&r.done){const w=WB[k];$("qans").insertAdjacentHTML("beforeend",`<div class="nm">${w&&w.mastered?"🎉 這題已連續答對 2 次，移出錯題本。":"再連續答對 "+(2-(w?w.streak:0))+" 次，就能把這題移出錯題本。"}</div>`)}
   const sc=score(cur);$("qsc").textContent=q.nonmc?"非選擇題不計分":`已完成 ${sc.done}/${sc.n}　答對 ${sc.ok}`;
